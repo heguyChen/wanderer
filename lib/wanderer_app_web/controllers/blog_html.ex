@@ -1,6 +1,8 @@
 defmodule WandererAppWeb.BlogHTML do
   use WandererAppWeb, :html
 
+  alias WandererAppWeb.Layouts
+
   @welcome_links [
     {"Changelog", "/changelog"},
     {"News", "/news"},
@@ -12,15 +14,18 @@ defmodule WandererAppWeb.BlogHTML do
     assigns = assign(assigns, :links, @welcome_links)
 
     ~H"""
-    <nav class="ml-auto mr-32 flex w-fit items-center whitespace-nowrap border-y border-white/25 bg-black/60 px-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-200 shadow-[0_12px_35px_rgba(0,0,0,0.22)] backdrop-blur-[1px]">
-      <.link
-        :for={{label, path} <- @links}
-        navigate={path}
-        class="border-r border-white/20 px-3 py-2 transition last:border-r-0 hover:bg-black/35 hover:text-orange-100"
-      >
-        {label}
-      </.link>
-    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <nav class="flex w-fit items-center whitespace-nowrap border-y border-white/25 bg-black/60 px-2 font-mono text-[10px] uppercase tracking-[0.16em] text-stone-200 shadow-[0_12px_35px_rgba(0,0,0,0.22)] backdrop-blur-[1px]">
+        <.link
+          :for={{label, path} <- @links}
+          navigate={path}
+          class="border-r border-white/20 px-3 py-2 transition last:border-r-0 hover:bg-black/35 hover:text-orange-100"
+        >
+          {label}
+        </.link>
+      </nav>
+      <Layouts.language_selector />
+    </div>
     """
   end
 

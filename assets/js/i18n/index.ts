@@ -104,7 +104,7 @@ function lookup(raw: string): string | null {
 function isExcluded(node: Node): boolean {
   const el = node.nodeType === Node.ELEMENT_NODE ? (node as Element) : node.parentElement;
   if (!el) return true;
-  if (el.closest('#wanderer-locale-toggle')) return true;
+  if (el.closest('.wanderer-lang-select')) return true;
   if (el.closest(SKIP_SELECTOR)) return true;
   let cur: Element | null = el;
   while (cur) {
@@ -211,7 +211,7 @@ function processSubtree(root: Node): void {
   }
   if (root.nodeType === Node.ELEMENT_NODE) {
     const el = root as Element;
-    if (el.id === 'wanderer-locale-toggle') return;
+    if (el.classList.contains('wanderer-lang-select')) return;
     if (SKIP_TAGS.has(el.tagName)) return;
     if (el.matches && el.matches(SKIP_SELECTOR)) return;
     processAttrs(el);
@@ -221,7 +221,7 @@ function processSubtree(root: Node): void {
     acceptNode(node: Node): number {
       if (node.nodeType === Node.ELEMENT_NODE) {
         const el = node as Element;
-        if (el.id === 'wanderer-locale-toggle') return NodeFilter.FILTER_REJECT;
+        if (el.classList.contains('wanderer-lang-select')) return NodeFilter.FILTER_REJECT;
         if (SKIP_TAGS.has(el.tagName)) return NodeFilter.FILTER_REJECT;
         if (el.matches && el.matches(SKIP_SELECTOR)) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
@@ -268,10 +268,17 @@ function translateTitle(): void {
 }
 
 function updateToggleButtons(): void {
-  document.querySelectorAll<HTMLElement>('#wanderer-locale-toggle [data-locale]').forEach(btn => {
-    const active = btn.dataset.locale === currentLocale;
-    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    btn.classList.toggle('is-active', active);
+  document.querySelectorAll<HTMLElement>('[data-wanderer-locale-label]').forEach(el => {
+    el.textContent = currentLocale === 'zh' ? '中文' : 'EN';
+  });
+  document.querySelectorAll<HTMLElement>('[data-wanderer-locale]').forEach(el => {
+    const active = el.getAttribute('data-wanderer-locale') === currentLocale;
+    el.classList.toggle('is-active', active);
+    if (active) {
+      el.setAttribute('aria-current', 'true');
+    } else {
+      el.removeAttribute('aria-current');
+    }
   });
 }
 
@@ -327,10 +334,13 @@ function init(): void {
 
   document.addEventListener('click', event => {
     const target = event.target as Element | null;
-    const button = target?.closest?.('#wanderer-locale-toggle [data-locale]');
-    if (!button) return;
-    const locale = button.getAttribute('data-locale');
+    const control = target?.closest?.('[data-wanderer-locale]');
+    if (!control) return;
+    event.preventDefault();
+    const locale = control.getAttribute('data-wanderer-locale');
     if (locale === 'zh' || locale === 'en') setLocale(locale);
+    const active = document.activeElement as HTMLElement | null;
+    if (active && typeof active.blur === 'function') active.blur();
   });
 
   document.documentElement.lang = currentLocale === 'zh' ? 'zh-CN' : 'en';

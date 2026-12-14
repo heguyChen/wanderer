@@ -59,7 +59,9 @@
         Wanderer
       </a>
     </div>
-    <div :if={!welcome_page} class="navbar-end"></div>
+    <div :if={!welcome_page} class="navbar-end">
+      <.language_selector />
+    </div>
   </navbar>
   <div class={[
     "!z-10",

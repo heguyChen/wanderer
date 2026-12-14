@@ -184,6 +184,44 @@ defmodule WandererAppWeb.Layouts do
     """
   end
 
+  attr :variant, :string, default: "default"
+
+  def language_selector(assigns) do
+    ~H"""
+    <div
+      class={[
+        "wanderer-lang-select dropdown notranslate",
+        @variant == "sidebar" && "wanderer-lang-sidebar dropdown-right dropdown-end",
+        @variant != "sidebar" && "dropdown-end"
+      ]}
+      translate="no"
+    >
+      <div
+        tabindex="0"
+        role="button"
+        aria-label="Language"
+        title="Language"
+        class="wanderer-lang-trigger"
+      >
+        <.icon name="hero-language" class={if @variant == "sidebar", do: "w-6 h-6", else: "w-4 h-4"} />
+        <span :if={@variant != "sidebar"} class="wanderer-lang-label" data-wanderer-locale-label>
+          中文
+        </span>
+      </div>
+      <ul
+        tabindex="0"
+        class={[
+          "dropdown-content menu bg-base-100 rounded-box z-[200] p-2 shadow",
+          @variant == "sidebar" && "w-44"
+        ]}
+      >
+        <li><a href="#" data-wanderer-locale="zh">简体中文</a></li>
+        <li><a href="#" data-wanderer-locale="en">English</a></li>
+      </ul>
+    </div>
+    """
+  end
+
   attr :id, :string
   attr :active_tab, :atom
   attr :show_admin, :boolean
@@ -253,6 +291,7 @@ defmodule WandererAppWeb.Layouts do
         </div>
       </div>
       <div>
+        <.language_selector :if={@show_sidebar} variant="sidebar" />
         <div
           :if={@show_sidebar}
           class="bottom-0 left-0 border-t border-gray-600 dropdown dropdown-right dropdown-end"
