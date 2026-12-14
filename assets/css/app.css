@@ -1451,3 +1451,8 @@ body > div:first-of-type {
   border-color: transparent;
 }
 
+
+/* Ensure the welcome navigation row (nav + language selector) stays aligned right */
+div.flex.items-center.gap-2:has(> .wanderer-lang-select) {
+  width: fit-content;
+}
