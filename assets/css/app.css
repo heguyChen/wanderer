@@ -1349,6 +1349,8 @@ body > div:first-of-type {
   z-index: 9999;
   display: inline-flex;
   align-items: stretch;
+  min-height: 0 !important;
+  height: auto !important;
   padding: 0;
   border: 1px solid #78716c;
   border-radius: 0;
