@@ -1,3 +1,5 @@
 # Keep shell scripts LF even when checked out on Windows, so Docker builds work.
 *.sh text eol=lf
+*.sh.eex text eol=lf
 Dockerfile text eol=lf
+rel/overlays/bin/server text eol=lf
